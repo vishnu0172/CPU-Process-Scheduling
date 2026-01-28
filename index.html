@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU Scheduling Visualizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1> CPU Scheduling Visualizer</h1>
+            <p>Interactive Simulator for Operating System Scheduling Algorithms</p>
+        </header>
+
+        <!-- Algorithm Selection -->
+        <div class="card">
+            <h2>Select Scheduling Algorithm</h2>
+            <div class="algorithm-grid">
+                <button class="algo-btn" data-algo="fcfs">FCFS</button>
+                <button class="algo-btn" data-algo="sjf">SJF (Non-Preemptive)</button>
+                <button class="algo-btn" data-algo="srtf">SRTF (Preemptive)</button>
+                <button class="algo-btn" data-algo="rr">Round Robin</button>
+                <button class="algo-btn" data-algo="priority">Priority (Non-Preemptive)</button>
+                <button class="algo-btn" data-algo="priority_preemptive">Priority (Preemptive)</button>
+                <button class="algo-btn" data-algo="priority_rr">Priority + Round Robin</button>
+                <button class="algo-btn" data-algo="mlq">Multilevel Queue</button>
+                <button class="algo-btn" data-algo="mlfq">Multilevel Feedback Queue</button>
+            </div>
+            <div class="selected-algo">
+                <span id="selectedAlgoText">No algorithm selected</span>
+            </div>
+        </div>
+
+        <!-- Input Section -->
+        <div class="card" id="inputSection">
+            <h2>Process Details</h2>
+            
+            <!-- Time Quantum Input (for RR and Priority + RR) -->
+            <div class="time-quantum-section" id="timeQuantumSection" style="display: none;">
+                <label for="timeQuantum">Time Quantum:</label>
+                <input type="number" id="timeQuantum" min="1" value="2" class="input-field">
+            </div>
+
+            <!-- Process Table -->
+            <div class="table-container">
+                <table id="processTable">
+                    <thead>
+                        <tr>
+                            <th>Process ID</th>
+                            <th>Arrival Time</th>
+                            <th>Burst Time</th>
+                            <th class="priority-col" style="display: none;">Priority</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="processTableBody">
+                        <!-- Rows will be added dynamically -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-secondary" id="addProcessBtn">+ Add Process</button>
+                <button class="btn btn-primary" id="calculateBtn">Calculate</button>
+                <button class="btn btn-warning" id="resetBtn">Reset</button>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultsSection" style="display: none;">
+            <!-- Gantt Chart -->
+            <div class="card">
+                <h2>Gantt Chart</h2>
+                <div id="ganttChart" class="gantt-container">
+                    <!-- Gantt chart will be rendered here -->
+                </div>
+            </div>
+
+            <!-- Results Table -->
+            <div class="card">
+                <h2>Results</h2>
+                <div class="table-container">
+                    <table id="resultsTable">
+                        <thead>
+                            <tr>
+                                <th>Process ID</th>
+                                <th>Arrival Time</th>
+                                <th>Burst Time</th>
+                                <th>Completion Time</th>
+                                <th>Turnaround Time</th>
+                                <th>Waiting Time</th>
+                                <th>Response Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTableBody">
+                            <!-- Results will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Average Times -->
+                <div class="metrics">
+                    <div class="metric-card">
+                        <h3>Average Turnaround Time</h3>
+                        <p id="avgTAT" class="metric-value">0.00</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Average Waiting Time</h3>
+                        <p id="avgWT" class="metric-value">0.00</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Average Response Time</h3>
+                        <p id="avgRT" class="metric-value">0.00</p>
+                    </div>
+                    <div class="metric-card highlight">
+                        <h3>CPU Utilization</h3>
+                        <p id="cpuUtilization" class="metric-value">0.00%</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Graphs -->
+            <div class="card">
+                <h2>Visual Analysis</h2>
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <canvas id="waitingTimeChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="turnaroundTimeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="algorithms/fcfs.js"></script>
+    <script src="algorithms/sjf.js"></script>
+    <script src="algorithms/srtf.js"></script>
+    <script src="algorithms/rr.js"></script>
+    <script src="algorithms/priority.js"></script>
+    <script src="algorithms/priority_rr.js"></script>
+    <script src="algorithms/mlq.js"></script>
+    <script src="algorithms/mlfq.js"></script>
+    <script src="components/ganttChart.js"></script>
+    <script src="components/graphs.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
